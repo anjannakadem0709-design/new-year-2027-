@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Create a personal New Year 2027 greeting in nine Indian languages and share it as a shareable greeting with details encoded in the link; links are not encrypted. No account or upload required.">
+<title>New Year 2027 — A Special Experience</title>
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#171321;--gold:#f2cf7a;--accent:#c99aff;--text:#fff9ef;--muted:#c8bfd2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#49305b 0,#1a1027 36%,var(--bg) 76%)}
+body[data-theme="blue"]{--panel:#101c30;--gold:#a9dcff;--accent:#6baeff;background:radial-gradient(ellipse at top,#17446b,#080d18 75%)}
+body[data-theme="purple"]{--panel:#21152e;--gold:#e1b0ff;--accent:#c58cff;background:radial-gradient(ellipse at top,#48245d,#100b19 75%)}
+body[data-theme="rose"]{--panel:#2c1724;--gold:#ffc0cf;--accent:#ff91b2;background:radial-gradient(ellipse at top,#54283d,#130a13 75%)}
+body[data-theme="gold"]{--panel:#211b12;--gold:#f4cf78;--accent:#e4a94f;background:radial-gradient(ellipse at top,#49361a,#100c08 75%)}
+main{width:min(900px,100%);margin:auto;padding:20px 16px 56px}
+.hero{text-align:center;padding:38px 10px 24px}
+.eyebrow{letter-spacing:.18em;color:var(--gold);font-size:.78rem;font-weight:750}
+.stars{color:var(--gold);letter-spacing:.5em;margin:12px 0}
+h1{font-size:clamp(2.6rem,9vw,5.4rem);line-height:.98;letter-spacing:.04em;margin:12px 0;color:var(--gold);text-shadow:0 0 30px #f2cf7a55}
+.hero p{color:var(--muted);margin:8px 0}
+.card{background:linear-gradient(145deg,#ffffff10,#ffffff05);border:1px solid #ffffff20;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 16px 50px #0005}
+h2{font-size:1.3rem;color:var(--gold);margin:0 0 12px}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;background:#0d0a15;color:var(--text);border:1px solid #ffffff38;border-radius:11px;padding:12px}
+textarea{min-height:100px;resize:vertical}
+button{border:1px solid #ffffff35;border-radius:999px;padding:11px 17px;background:#ffffff12;color:var(--text);cursor:pointer;margin:5px 5px 5px 0}
+button.primary{background:linear-gradient(100deg,#ad7132,#f2cf7a);color:#201407;border:0;font-weight:800}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hint{color:var(--muted);font-size:.9rem}
+.status{min-height:1.5em;color:var(--gold);overflow-wrap:anywhere}
+.hidden{display:none!important}
+.memory{border-left:2px solid var(--gold);padding:4px 0 8px 14px;margin:12px 0}
+.memory label{color:var(--gold)}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0811;border:1px solid #ffffff22;border-radius:14px;padding:18px;margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+a{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.stars{animation:twinkle 3s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.55}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Celebration fireworks overlay */
+#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+</head>
+<body data-theme="gold">
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+<main>
+<header class="hero">
+ <div class="eyebrow">A LITTLE NEW YEAR UNIVERSE · MADE WITH CARE</div>
+ <div class="stars" aria-hidden="true">✦ · ✧ · ✦</div>
+ <h1>NEW YEAR<br>2027</h1>
+ <p>A new year. A new beginning. A beautiful new story.</p>
+ <p id="dateMessage" aria-live="polite"><strong>Happy New Year 2027 in Advance!</strong></p>
+ <p id="countdown" class="hint" role="timer" aria-live="off">Countdown to 2027</p>
+ <p class="hint">Made with ♥ by <a href="https://www.instagram.com/Anjii_vibes_/" target="_blank" rel="noopener noreferrer">@Anjii_vibes_</a></p>
+ <button class="primary" id="startButton" type="button">START THE CELEBRATION</button>
+</header>
+
+<section class="card" id="builder">
+ <h2>1 · Create your greeting</h2>
+ <div class="grid">
+  <div><label for="language">Language</label><select id="language"><option value="en">English</option>
+  <option value="hi">Hindi · हिन्दी</option>
+  <option value="te">Telugu · తెలుగు</option>
+  <option value="ta">Tamil · தமிழ்</option>
+  <option value="kn">Kannada · ಕನ್ನಡ</option>
+  <option value="ml">Malayalam · മലയാളം</option>
+  <option value="bn">Bengali · বাংলা</option>
+  <option value="mr">Marathi · मराठी</option>
+  <option value="gu">Gujarati · ગુજરાતી</option></select></div>
+  <div><label for="theme">Background theme</label><select id="theme"><option value="gold">Black & Gold</option><option value="purple">Purple Galaxy</option><option value="blue">Blue Universe</option><option value="rose">Rose Gold</option></select></div>
+ </div>
+ <label for="relationship">Who is this greeting for?</label>
+ <select id="relationship">
+  <option>Girlfriend</option><option>Boyfriend</option><option>Wife</option><option>Husband</option><option>Mother</option><option>Father</option><option>Brother</option><option>Sister</option><option>Best Friend</option><option>Family</option><option>Teacher/Madam</option><option>Someone Special</option>
+ </select>
+ <label for="callingName">What do you call them?</label><input id="callingName" maxlength="50" placeholder="e.g. Amma, Love, Anna, Dear">
+ <label for="recipientName">Recipient name</label><input id="recipientName" maxlength="60" placeholder="Enter their name">
+ <label for="style">Choose your greeting style</label>
+ <select id="style">
+  <option>Romantic</option><option>Emotional</option><option>Cute</option><option>Heart-touching</option><option>Funny</option><option>Inspirational</option><option>Friendship</option><option>Sweet & Lovely</option><option>Respectful</option><option>Dramatic</option><option>Deep & Meaningful</option><option>Mix My Feelings</option><option>None of the Above — Write My Own</option>
+ </select>
+ <div id="mixPanel" class="hidden"><label for="secondStyle">Choose the second feeling</label><select id="secondStyle"><option>Emotional</option><option>Romantic</option><option selected>Cute</option><option>Funny</option><option>Heart-touching</option><option>Inspirational</option><option>Sweet & Lovely</option></select></div>
+ <div class="grid">
+  <div><label for="mood">Your mood</label><select id="mood"><option>Happy</option><option>Emotional</option><option>Romantic</option><option>Nostalgic</option><option>Hopeful</option><option>Missing Someone</option></select></div>
+  <div><label for="length">Greeting length</label><select id="length"><option>Short & Sweet</option><option>Medium</option><option>Long & Detailed</option><option>My Own Message</option></select></div>
+  <div><label for="surprise">Surprise level</label><select id="surprise"><option>Simple Surprise</option><option>Special Surprise</option><option>Ultimate Surprise</option></select></div>
+ </div>
+ <label for="message">Your personal greeting</label>
+ <textarea id="message" maxlength="1800" placeholder="Write your wish here. You can edit it before sharing."></textarea>
+ <p class="hint">Choose a style for a suggested message, then edit it in your own words. No sender-name field is collected.</p>
+</section>
+
+<section class="card">
+ <h2>2 · Your 2026 memories</h2>
+ <p class="hint">Optional: add as many 2026 memories as you like. Each memory is a separate entry. There is no fixed entry count; the final share link has a practical length limit.</p>
+ <div id="memoryList"></div>
+ <button id="addMemory" type="button">+ Add a memory</button>
+ <div id="memoryCount" class="hint" aria-live="polite">0 memories added</div>
+</section>
+
+<section class="card">
+ <h2>3 · Final details</h2>
+ <label for="finalWish">Final special wish</label><textarea id="finalWish" maxlength="500">May 2027 bring you happiness, courage, and beautiful new memories.</textarea>
+ <label for="creatorCredit">Show creator credit in the receiver's experience?</label><select id="creatorCredit"><option value="yes">Yes</option><option value="no">No</option></select>
+ <p class="hint">No photo uploads or personal voice recordings. The Listen button reads the greeting aloud using a voice already available on the visitor's device.</p>
+</section>
+<section class="card">
+ <h2>4 · Preview & share</h2>
+ <button class="primary" id="previewButton" type="button">PREVIEW MY GREETING</button>
+ <div id="preview" class="preview hidden" aria-live="polite"></div>
+ <div class="actions" aria-label="Greeting speech controls">
+  <button id="listenPreviewButton" type="button">🔊 LISTEN TO MY GREETING</button>
+  <button id="pauseSpeechButton" type="button" disabled>PAUSE</button>
+  <button id="resumeSpeechButton" type="button" disabled>RESUME</button>
+  <button id="stopSpeechButton" type="button" disabled>STOP</button>
+ </div>
+ <p id="speechStatus" class="status" role="status" aria-live="polite"></p>
+ <div class="actions">
+  <button class="primary" id="generateButton" type="button">GENERATE SHARE LINK</button>
+  <button id="copyButton" type="button">COPY LINK</button>
+  <button id="whatsappButton" type="button">SHARE ON WHATSAPP</button>
+ </div>
+ <div id="shareStatus" class="status" role="status"></div>
+ <p class="hint">Anyone with your link can view the greeting. The link contains readable encoded text, not encryption. Do not include passwords, addresses, phone numbers, or other private information. Very long links may be rejected by some apps.</p>
+</section>
+
+<section class="card hidden" id="receiver">
+ <h2>✨ A New Year surprise for you</h2>
+ <div id="receivedGreeting" class="preview"></div>
+ <div class="actions" aria-label="Received greeting speech controls">
+  <button id="listenReceivedButton" type="button">🔊 LISTEN TO THIS GREETING</button>
+  <button id="pauseReceivedButton" type="button" disabled>PAUSE</button>
+  <button id="resumeReceivedButton" type="button" disabled>RESUME</button>
+  <button id="stopReceivedButton" type="button" disabled>STOP</button>
+ </div>
+ <p id="receivedSpeechStatus" class="status" role="status" aria-live="polite"></p>
+ <button id="replayButton" class="primary" type="button">REPLAY EXPERIENCE</button>
+ <button id="createOwnButton" type="button">CREATE YOUR OWN NEW YEAR SURPRISE</button>
+</section>
+<footer class="footer">Made with care · New Year 2027 · Keyboard and screen-reader friendly</footer>
+</main>
+
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+
+let generatedLink = '';
+
+const suggestions = {
+ 'Romantic':'May the coming year bring us more beautiful moments, more laughter, and more reasons to care for each other. You make ordinary days feel special. Happy New Year 2027!',
+ 'Emotional':'As this new year begins, I hope you remember how much you matter. Thank you for being part of my life. May 2027 bring you peace, strength, and countless reasons to smile.',
+ 'Cute':'New year, fresh smiles, and a whole lot of happy moments! Keep being your wonderful self. Wishing you the cutest and brightest 2027!',
+ 'Heart-touching':'Some people make life brighter simply by being in it. I hope this year gives back the kindness and happiness you bring to others. Happy New Year!',
+ 'Funny':'New year, same amazing you! May your snacks be plenty, your worries be tiny, and your plans actually work this time. Have a brilliant 2027!',
+ 'Inspirational':'A new year means new chances to learn, grow, and begin again. Trust your journey, take one step at a time, and keep believing in your dreams.',
+ 'Friendship':'Here is to more conversations, silly moments, shared memories, and a friendship that keeps growing. Wishing you a wonderful 2027!',
+ 'Sweet & Lovely':'May your days be gentle, your heart be light, and your year be filled with little moments that make you happy. Sending warm wishes for 2027!',
+ 'Respectful':'Wishing you good health, peace, and success in the year ahead. May 2027 bring meaningful achievements and many happy moments.',
+ 'Dramatic':'A new chapter opens, a fresh sky awaits, and the story is far from over. Step into 2027 with courage. Your next beautiful chapter begins now!',
+ 'Deep & Meaningful':'May you find meaning in the little things, courage in difficult moments, and gratitude in every new beginning. Wishing you a thoughtful and beautiful 2027!'
+};
+const relationshipLines = {
+ 'Girlfriend':'To someone who makes life brighter,',
+ 'Boyfriend':'To someone who makes life brighter,',
+ 'Wife':'To my wonderful partner,',
+ 'Husband':'To my wonderful partner,',
+ 'Mother':'To someone whose care means so much,',
+ 'Father':'To someone whose support means so much,',
+ 'Brother':'To my dear brother,',
+ 'Sister':'To my dear sister,',
+ 'Best Friend':'To my amazing friend,',
+ 'Family':'To my dear family,',
+ 'Teacher/Madam':'With respect and gratitude,',
+ 'Someone Special':'To someone truly special,'
+};
+
+const localGreetingBank = {
+ en: {
+  Romantic:'May 2027 bring us more beautiful moments, warm laughter, and countless reasons to care for each other. You make life brighter. Happy New Year!',
+  Emotional:'As 2027 begins, remember how much you matter. May this year bring you peace, strength, healing, and many reasons to smile.',
+  Cute:'New year, fresh smiles, sweet surprises, and happy little moments! Keep being wonderfully you. Have a lovely 2027!',
+  'Heart-touching':'Some people make life brighter just by being in it. May 2027 return all the kindness and happiness you give to others.',
+  Funny:'New year, same wonderful you! May your snacks never run out, your worries stay tiny, and your plans actually happen!',
+  Inspirational:'A new year brings new chances. Trust your journey, take brave little steps, and keep moving towards your dreams.',
+  Friendship:'Here is to more conversations, silly moments, shared memories, and a friendship that keeps growing. Have a wonderful 2027!',
+  'Sweet & Lovely':'May your days be gentle, your heart be light, and your year be filled with little moments that make you happy.',
+  Respectful:'Wishing you good health, peace, and success. May 2027 bring meaningful achievements and many happy moments.',
+  Dramatic:'A new chapter opens and a brighter story awaits. Step into 2027 with courage; your next beautiful chapter begins now!',
+  'Deep & Meaningful':'May you find meaning in little things, courage in difficult moments, and hope in every new beginning.'
+ },
+ hi: {
+  Romantic:'नया साल 2027 हमारे जीवन में प्यार, खूबसूरत पल और ढेर सारी मुस्कानें लेकर आए। तुम्हारा साथ हर दिन को खास बनाता है। नववर्ष की शुभकामनाएँ!',
+  Emotional:'नए साल की शुरुआत पर बस इतना कहना है कि तुम बहुत खास हो। 2027 तुम्हें शांति, हिम्मत, खुशियाँ और मुस्कुराने के अनगिनत कारण दे।',
+  Cute:'नया साल, नई मुस्कानें और ढेर सारी प्यारी खुशियाँ! हमेशा ऐसे ही खास बने रहो। तुम्हें बहुत प्यारा 2027 मुबारक!',
+  'Heart-touching':'कुछ लोग सिर्फ अपनी मौजूदगी से ज़िंदगी को खूबसूरत बना देते हैं। 2027 तुम्हें उतनी ही खुशियाँ लौटाए जितनी तुम दूसरों को देते हो।',
+  Funny:'नया साल मुबारक! तुम्हारी पसंदीदा चीज़ें कभी खत्म न हों, परेशानियाँ छोटी रहें और तुम्हारे सारे प्लान सच हों!',
+  Inspirational:'नया साल नई शुरुआत और नए मौके लाता है। खुद पर भरोसा रखो, हिम्मत से आगे बढ़ो और अपने सपनों को पूरा करते रहो।',
+  Friendship:'और भी लंबी बातें, मज़ेदार पल, प्यारी यादें और हमेशा बढ़ती रहे हमारी दोस्ती। तुम्हें शानदार 2027 की शुभकामनाएँ!',
+  'Sweet & Lovely':'तुम्हारे दिन सुकून से भरे हों, दिल खुश रहे और 2027 छोटी-छोटी खूबसूरत खुशियाँ लेकर आए।',
+  Respectful:'आपको अच्छे स्वास्थ्य, शांति और सफलता की हार्दिक शुभकामनाएँ। 2027 आपके लिए उपलब्धियों और खुशियों से भरा हो।',
+  Dramatic:'एक नया अध्याय शुरू हो रहा है और एक खूबसूरत कहानी आपका इंतज़ार कर रही है। हिम्मत के साथ 2027 में कदम रखें!',
+  'Deep & Meaningful':'छोटी बातों में खुशी, मुश्किल समय में हिम्मत और हर नई शुरुआत में उम्मीद मिले। आपका 2027 अर्थपूर्ण और सुंदर हो।'
+ },
+ te: {
+  Romantic:'2027 mana madhya marinni andamaina kshanalu, navvulu, prema nimpali. Nee thodu prati rojuni pratyekanga chesthundi. Happy New Year!',
+  Emotional:'Ee kottha samvatsaramlo nuvvu entha viluvainavado gurthunchuko. 2027 neeku prashanthatha, dhairyam, santosham, enno chirunavvulu ivvali.',
+  Cute:'Kottha samvatsaram, kottha navvulu, chinni surprises, madhuramaina kshanalu! Eppatilaage special ga undu. Happy New Year 2027!',
+  'Heart-touching':'Konni mandi jeevithamlo undatame oka velugu. Nuvvu andariki iche manchithanam, santosham neeku rettimpu ga tirigi ravali.',
+  Funny:'Kottha year, ade super nuvvu! Snacks eppudu ayipokudadhu, tensions chinnaga undali, plans anni workout avvali!',
+  Inspirational:'Kottha samvatsaram kottha avakasalu isthundi. Ninnu nuvvu nammu, dhairyamga adugulu veyyi, nee kalalanu saakaaram chesuko.',
+  Friendship:'Inka enno kaburlu, silly moments, madhuramaina memories, roju roju ki balapade mana friendship kosam! Happy New Year 2027!',
+  'Sweet & Lovely':'Nee rojulu prashanthanga, manasu santoshamga, chinna chinna andamaina kshanala tho ninduga undali.',
+  Respectful:'Neeku arogyam, prashanthatha, vijayalu kalagalani korukuntunnanu. 2027 nee jeevithamlo manchi avakasalu teesukuravali.',
+  Dramatic:'Oka kottha chapter modalavuthondi. Dhairyamga 2027 loki adugu pettu; nee andamaina katha inka mundundi!',
+  'Deep & Meaningful':'Chinna vishayallo aanandam, kashtallo dhairyam, prati kottha aarambhamlo aasha dorakalani korukuntunnanu.'
+ },
+ ta: {
+  Romantic:'2027 நம் வாழ்வில் இன்னும் அழகான தருணங்களையும் அன்பையும் மகிழ்ச்சியையும் கொண்டு வரட்டும். உன் துணை ஒவ்வொரு நாளையும் சிறப்பாக்குகிறது. புத்தாண்டு வாழ்த்துகள்!',
+  Emotional:'இந்தப் புத்தாண்டில் நீ எவ்வளவு முக்கியமானவர் என்பதை நினைவில் கொள். 2027 உனக்கு அமைதியும் வலிமையும் மகிழ்ச்சியும் தரட்டும்.',
+  Cute:'புத்தாண்டு, புதிய புன்னகைகள், இனிய ஆச்சரியங்கள், அழகான தருணங்கள்! எப்போதும் இப்படியே சிறப்பாக இரு. இனிய 2027!',
+  'Heart-touching':'சிலர் தங்கள் இருப்பாலேயே வாழ்க்கையை அழகாக்குகிறார்கள். நீ பிறருக்குத் தரும் அன்பும் மகிழ்ச்சியும் உனக்குத் திரும்பக் கிடைக்கட்டும்.',
+  Funny:'புதிய ஆண்டு வாழ்த்துகள்! உனக்குப் பிடித்தவை குறையாமல், கவலைகள் சிறியதாகவும், திட்டங்கள் வெற்றியாகவும் இருக்கட்டும்!',
+  Inspirational:'புதிய ஆண்டு புதிய வாய்ப்புகளைத் தருகிறது. உன்னை நம்பு, துணிவுடன் முன்னேறு, உன் கனவுகளை நனவாக்கு.',
+  Friendship:'இன்னும் பல உரையாடல்கள், சிரிப்புகள், நினைவுகள், வளர்ந்து கொண்டே இருக்கும் நட்பு! இனிய 2027!',
+  'Sweet & Lovely':'உன் நாட்கள் அமைதியாகவும் மனம் மகிழ்ச்சியாகவும் சிறிய அழகான தருணங்களால் நிறைந்தும் இருக்கட்டும்.',
+  Respectful:'உங்களுக்கு நல்ல ஆரோக்கியம், அமைதி, வெற்றி கிடைக்கட்டும். 2027 சிறப்பான சாதனைகளையும் மகிழ்ச்சியையும் தரட்டும்.',
+  Dramatic:'புதிய அத்தியாயம் தொடங்குகிறது; அழகான கதை உனக்காகக் காத்திருக்கிறது. துணிவுடன் 2027-ஐ வரவேற்போம்!',
+  'Deep & Meaningful':'சிறிய விஷயங்களில் மகிழ்ச்சியும், கடின நேரங்களில் துணிவும், ஒவ்வொரு தொடக்கத்திலும் நம்பிக்கையும் கிடைக்கட்டும்.'
+ },
+ kn: {
+  Romantic:'2027 namma jeevanadalli innashtu sundara kshanagalu, naguvugalu mattu preetiyannu tarali. Ninna jothe prati dinavannu vishesha maaduttade. Hosa varshada shubhashayagalu!',
+  Emotional:'Ee hosa varshadalli neenu eshtu mukhyavendu mareyabeda. 2027 nimage nemmadi, dhairya, santosha mattu nagu tarali.',
+  Cute:'Hosa varsha, hosa naguvugalu, muddaada aashcharyagalu mattu santoshada kshanagalu! Heegeye visheshavaagiru. Shubha 2027!',
+  'Heart-touching':'Kelavaru tamma iruvikeyindale jeevanavannu sundaragolisuttare. Neevu koduva olleyatana mattu santosha nimage marali sigali.',
+  Funny:'Hosa varshada shubhashayagalu! Ishtavaada tindigalu mugiyadirali, chinte kadime irali, nimma yojanegalu yashasviyaagali!',
+  Inspirational:'Hosa varsha hosa avakashagalannu taruttade. Nimmannu nambiri, dhairyadinda munde saagi, kanasugalannu nanasaagisi.',
+  Friendship:'Innu hecchina maatukathegalu, nagu, nenapugalu mattu beleyuva sneha nammadagali. Shubha 2027!',
+  'Sweet & Lovely':'Nimma dinagalu nemmadinda, manassu santoshadinda mattu sundara kshanagalinda tumbirali.',
+  Respectful:'Nimage aarogya, nemmadi mattu yashassu sigali. 2027 arthapoorna saadhanegalu mattu santosha tarali.',
+  Dramatic:'Hosa adhyaya aarambhavaagide. Dhairyadinda 2027 ge kaalidi; nimma sundara kathe munduvariyuttide!',
+  'Deep & Meaningful':'Sanna vishayagalalli santosha, kashtadalli dhairya mattu prati hosa aarambhadalli aasha sigali.'
+ },
+ ml: {
+  Romantic:'2027 നമ്മുടെ ജീവിതത്തിൽ കൂടുതൽ മനോഹര നിമിഷങ്ങളും സ്നേഹവും സന്തോഷവും കൊണ്ടുവരട്ടെ. നിന്റെ സാന്നിധ്യം ഓരോ ദിവസവും സവിശേഷമാക്കുന്നു. പുതുവത്സരാശംസകൾ!',
+  Emotional:'ഈ പുതുവർഷത്തിൽ നീ എത്ര വിലപ്പെട്ടവനാണെന്ന് ഓർക്കണം. 2027 നിനക്ക് സമാധാനവും ധൈര്യവും സന്തോഷവും നൽകട്ടെ.',
+  Cute:'പുതുവർഷം, പുതിയ പുഞ്ചിരികൾ, മധുരമായ അത്ഭുതങ്ങൾ, സന്തോഷ നിമിഷങ്ങൾ! എന്നും ഇങ്ങനെ തന്നെ പ്രത്യേകമായി ഇരിക്കൂ. ആശംസകൾ!',
+  'Heart-touching':'ചിലർ അവരുടെ സാന്നിധ്യം കൊണ്ടുതന്നെ ജീവിതം മനോഹരമാക്കുന്നു. നീ നൽകുന്ന നന്മയും സന്തോഷവും നിനക്ക് തിരികെ ലഭിക്കട്ടെ.',
+  Funny:'പുതുവത്സരാശംസകൾ! ഇഷ്ടപ്പെട്ട കാര്യങ്ങൾ ഒരിക്കലും തീരാതിരിക്കട്ടെ, ആശങ്കകൾ ചെറുതാകട്ടെ, പദ്ധതികൾ വിജയിക്കട്ടെ!',
+  Inspirational:'പുതുവർഷം പുതിയ അവസരങ്ങൾ നൽകുന്നു. നിന്നിൽ വിശ്വസിക്കൂ, ധൈര്യത്തോടെ മുന്നോട്ട് പോകൂ, സ്വപ്നങ്ങൾ സാക്ഷാത്കരിക്കൂ.',
+  Friendship:'കൂടുതൽ സംസാരങ്ങളും ചിരികളും ഓർമ്മകളും വളർന്നുകൊണ്ടിരിക്കുന്ന സൗഹൃദവും ഉണ്ടാകട്ടെ. സന്തോഷകരമായ 2027!',
+  'Sweet & Lovely':'നിന്റെ ദിവസങ്ങൾ ശാന്തവും മനസ്സ് സന്തോഷവും ചെറിയ മനോഹര നിമിഷങ്ങളാൽ നിറഞ്ഞതുമാകട്ടെ.',
+  Respectful:'ആരോഗ്യവും സമാധാനവും വിജയവും നേരുന്നു. 2027 നല്ല നേട്ടങ്ങളും സന്തോഷവും കൊണ്ടുവരട്ടെ.',
+  Dramatic:'ഒരു പുതിയ അധ്യായം തുടങ്ങുന്നു. ധൈര്യത്തോടെ 2027-ലേക്ക് കടക്കൂ; മനോഹരമായ കഥ ഇനിയും ബാക്കിയുണ്ട്!',
+  'Deep & Meaningful':'ചെറിയ കാര്യങ്ങളിൽ സന്തോഷവും പ്രയാസങ്ങളിൽ ധൈര്യവും ഓരോ തുടക്കത്തിലും പ്രതീക്ഷയും ലഭിക്കട്ടെ.'
+ },
+ bn: {
+  Romantic:'২০২৭ আমাদের জীবনে আরও সুন্দর মুহূর্ত, ভালোবাসা আর হাসি নিয়ে আসুক। তোমার সঙ্গ প্রতিটি দিনকে বিশেষ করে তোলে। শুভ নববর্ষ!',
+  Emotional:'নতুন বছরে মনে রেখো, তুমি খুবই মূল্যবান। ২০২৭ তোমার জীবনে শান্তি, সাহস, আনন্দ আর অনেক হাসি নিয়ে আসুক।',
+  Cute:'নতুন বছর, নতুন হাসি, মিষ্টি চমক আর আনন্দের মুহূর্ত! সবসময় এমনই সুন্দর থেকো। শুভ ২০২৭!',
+  'Heart-touching':'কিছু মানুষ শুধু পাশে থেকেও জীবনকে সুন্দর করে তোলে। তুমি অন্যদের যে আনন্দ দাও, তা তোমার জীবনেও ফিরে আসুক।',
+  Funny:'শুভ নববর্ষ! পছন্দের খাবার যেন কখনও শেষ না হয়, চিন্তা কম হোক আর সব পরিকল্পনা সফল হোক!',
+  Inspirational:'নতুন বছর নতুন সুযোগ নিয়ে আসে। নিজের উপর বিশ্বাস রাখো, সাহস নিয়ে এগিয়ে চলো, স্বপ্ন পূরণ করো।',
+  Friendship:'আরও গল্প, হাসি, স্মৃতি আর দিন দিন গভীর হওয়া বন্ধুত্বের জন্য। সুন্দর কাটুক ২০২৭!',
+  'Sweet & Lovely':'তোমার দিন শান্তিতে, মন আনন্দে আর ছোট ছোট সুন্দর মুহূর্তে ভরে উঠুক।',
+  Respectful:'আপনার সুস্বাস্থ্য, শান্তি ও সাফল্য কামনা করি। ২০২৭ নিয়ে আসুক অর্থপূর্ণ সাফল্য ও আনন্দ।',
+  Dramatic:'নতুন অধ্যায় শুরু হলো, সামনে অপেক্ষা করছে নতুন গল্প। সাহস নিয়ে ২০২৭-কে স্বাগত জানাও!',
+  'Deep & Meaningful':'ছোট ছোট বিষয়ে আনন্দ, কঠিন সময়ে সাহস আর প্রতিটি নতুন শুরুতে আশা খুঁজে পাও।'
+ },
+ mr: {
+  Romantic:'२०२७ आपल्या आयुष्यात आणखी सुंदर क्षण, प्रेम आणि आनंद घेऊन येवो. तुझी साथ प्रत्येक दिवस खास बनवते. नवीन वर्षाच्या शुभेच्छा!',
+  Emotional:'या नव्या वर्षात तू किती खास आहेस हे लक्षात ठेव. २०२७ तुला शांतता, धैर्य, आनंद आणि भरपूर हसू देवो.',
+  Cute:'नवे वर्ष, नवी हसू, गोड आश्चर्ये आणि आनंदाचे क्षण! असाच खास राहा. २०२७ च्या हार्दिक शुभेच्छा!',
+  'Heart-touching':'काही माणसे फक्त सोबत असल्याने आयुष्य सुंदर करतात. तू इतरांना देतोस ते प्रेम आणि आनंद तुलाही मिळो.',
+  Funny:'नवीन वर्षाच्या शुभेच्छा! आवडते पदार्थ कधी संपू नयेत, चिंता कमी असावी आणि सगळे प्लॅन यशस्वी व्हावेत!',
+  Inspirational:'नवे वर्ष नव्या संधी घेऊन येते. स्वतःवर विश्वास ठेव, धैर्याने पुढे जा आणि स्वप्ने पूर्ण कर.',
+  Friendship:'आणखी गप्पा, हशा, आठवणी आणि दिवसेंदिवस घट्ट होणाऱ्या मैत्रीसाठी! सुंदर जावो २०२७!',
+  'Sweet & Lovely':'तुझे दिवस शांततेत, मन आनंदात आणि छोटे सुंदर क्षणांनी भरलेले असोत.',
+  Respectful:'आपल्याला उत्तम आरोग्य, शांतता आणि यश लाभो. २०२७ अर्थपूर्ण यश आणि आनंद घेऊन येवो.',
+  Dramatic:'नवीन अध्याय सुरू झाला आहे. धैर्याने २०२७ मध्ये पाऊल टाक; तुझी सुंदर कहाणी अजून बाकी आहे!',
+  'Deep & Meaningful':'छोट्या गोष्टींत आनंद, कठीण काळात धैर्य आणि प्रत्येक नव्या सुरुवातीला आशा मिळो.'
+ },
+ gu: {
+  Romantic:'2027 આપણા જીવનમાં વધુ સુંદર પળો, પ્રેમ અને ખુશીઓ લઈને આવે. તારો સાથ દરેક દિવસને ખાસ બનાવે છે. નવા વર્ષની શુભેચ્છાઓ!',
+  Emotional:'આ નવા વર્ષની શરૂઆતમાં યાદ રાખજે કે તું ખૂબ ખાસ છે. 2027 તને શાંતિ, હિંમત, ખુશી અને ઘણાં સ્મિત આપે.',
+  Cute:'નવું વર્ષ, નવાં સ્મિત, મીઠાં સરપ્રાઇઝ અને ખુશીની પળો! હંમેશાં આવાં જ ખાસ રહેજે. શુભ 2027!',
+  'Heart-touching':'કેટલાક લોકો માત્ર પોતાની હાજરીથી જીવન સુંદર બનાવે છે. તું બીજાને જે ખુશી આપે છે તે તને પણ પાછી મળે.',
+  Funny:'નવા વર્ષની શુભેચ્છાઓ! મનપસંદ નાસ્તો ક્યારેય ખૂટે નહીં, ચિંતા ઓછી રહે અને બધા પ્લાન સફળ થાય!',
+  Inspirational:'નવું વર્ષ નવી તક આપે છે. પોતાની જાત પર વિશ્વાસ રાખ, હિંમતથી આગળ વધ અને સપનાં પૂરાં કર.',
+  Friendship:'વધુ વાતો, મજાની પળો, યાદો અને સતત મજબૂત થતી મિત્રતા માટે! 2027 સુંદર રહે!',
+  'Sweet & Lovely':'તારા દિવસો શાંત, મન ખુશ અને નાની નાની સુંદર પળોથી ભરેલા રહે.',
+  Respectful:'તમને સારું સ્વાસ્થ્ય, શાંતિ અને સફળતા મળે. 2027 અર્થપૂર્ણ સિદ્ધિઓ અને ખુશીઓ લાવે.',
+  Dramatic:'નવો અધ્યાય શરૂ થાય છે. હિંમતથી 2027માં પગ મૂકો; તમારી સુંદર કહાની હજુ બાકી છે!',
+  'Deep & Meaningful':'નાની બાબતોમાં આનંદ, મુશ્કેલ સમયમાં હિંમત અને દરેક નવી શરૂઆતમાં આશા મળે.'
+ }
+};
+const interfaceText = {
+ en:{builder:'1 · Create your greeting',memories:'2 · Your 2026 memories',final:'3 · Final details',share:'4 · Preview & share',language:'Language',theme:'Background theme',relationship:'Who is this greeting for?',callingName:'What do you call them?',recipientName:'Recipient name',style:'Choose your greeting style',mood:'Your mood',length:'Greeting length',surprise:'Surprise level',message:'Your personal greeting',finalWish:'Final special wish',creator:"Show creator credit in the receiver\'s experience?",start:'START THE CELEBRATION',preview:'PREVIEW MY GREETING',generate:'GENERATE SHARE LINK',copy:'COPY LINK',whatsapp:'SHARE ON WHATSAPP',add:'+ Add a memory'},
+ hi:{builder:'1 · अपना शुभकामना संदेश बनाएँ',memories:'2 · आपकी 2026 की यादें',final:'3 · अंतिम जानकारी',share:'4 · पूर्वावलोकन और साझा करें',language:'भाषा',theme:'पृष्ठभूमि थीम',relationship:'यह शुभकामना किसके लिए है?',callingName:'आप उन्हें क्या कहकर बुलाते हैं?',recipientName:'प्राप्तकर्ता का नाम',style:'शुभकामना शैली चुनें',mood:'आपका मन',length:'संदेश की लंबाई',surprise:'सरप्राइज़ स्तर',message:'आपका व्यक्तिगत संदेश',finalWish:'अंतिम विशेष शुभकामना',creator:'क्या प्राप्तकर्ता को क्रिएटर क्रेडिट दिखाएँ?',start:'जश्न शुरू करें',preview:'संदेश देखें',generate:'शेयर लिंक बनाएँ',copy:'लिंक कॉपी करें',whatsapp:'व्हाट्सऐप पर साझा करें',add:'+ याद जोड़ें'},
+ te:{builder:'1 · Mee greeting tayaru cheyandi',memories:'2 · Mee 2026 gnapakalu',final:'3 · Chivari vivaralu',share:'4 · Preview mariyu share',language:'Bhasha',theme:'Background theme',relationship:'Ee greeting evari kosam?',callingName:'Meeru vaarini emani pilustaru?',recipientName:'Vachhevari peru',style:'Greeting style enchukondi',mood:'Mee mood',length:'Greeting podavu',surprise:'Surprise sthayi',message:'Mee personal greeting',finalWish:'Chivari pratyeka korika',creator:'Receiver ki creator credit chupinchala?',start:'CELEBRATION START',preview:'GREETING PREVIEW',generate:'SHARE LINK CREATE',copy:'LINK COPY',whatsapp:'WHATSAPP LO SHARE',add:'+ Gnapakam add cheyandi'},
+ ta:{builder:'1 · உங்கள் வாழ்த்தை உருவாக்குங்கள்',memories:'2 · உங்கள் 2026 நினைவுகள்',final:'3 · இறுதி விவரங்கள்',share:'4 · முன்னோட்டம் மற்றும் பகிர்வு',language:'மொழி',theme:'பின்னணி தீம்',relationship:'இந்த வாழ்த்து யாருக்காக?',callingName:'அவரை நீங்கள் எப்படி அழைப்பீர்கள்?',recipientName:'பெறுபவரின் பெயர்',style:'வாழ்த்து முறையைத் தேர்ந்தெடுக்கவும்',mood:'உங்கள் மனநிலை',length:'வாழ்த்தின் நீளம்',surprise:'ஆச்சரிய நிலை',message:'உங்கள் தனிப்பட்ட வாழ்த்து',finalWish:'இறுதி சிறப்பு வாழ்த்து',creator:'பெறுபவருக்கு கிரியேட்டர் பெயரைக் காட்டவா?',start:'கொண்டாட்டத்தைத் தொடங்கு',preview:'வாழ்த்தைப் பார்',generate:'பகிர்வு இணைப்பை உருவாக்கு',copy:'இணைப்பை நகலெடு',whatsapp:'வாட்ஸ்அப்பில் பகிர்',add:'+ நினைவைச் சேர்'},
+ kn:{builder:'1 · Nimma shubhashaya rachisi',memories:'2 · Nimma 2026 nenapugalu',final:'3 · Koneya vivarಗಳು',share:'4 · Preview mattu share',language:'Bhaashe',theme:'Background theme',relationship:'Ee shubhashaya yaarige?',callingName:'Avarannu neevu enendu kareyuttiri?',recipientName:'Praptisuvar hesaru',style:'Shubhashaya shaili aaykemadi',mood:'Nimma mood',length:'Sandeshada uddha',surprise:'Surprise matt',message:'Nimma personal shubhashaya',finalWish:'Koneya vishesha shubhashaya',creator:'Receiver ge creator credit torisabeke?',start:'CELEBRATION START',preview:'PREVIEW',generate:'SHARE LINK CREATE',copy:'LINK COPY',whatsapp:'WHATSAPP SHARE',add:'+ Nenapu serisi'},
+ ml:{builder:'1 · നിങ്ങളുടെ ആശംസ സൃഷ്ടിക്കുക',memories:'2 · നിങ്ങളുടെ 2026 ഓർമ്മകൾ',final:'3 · അവസാന വിവരങ്ങൾ',share:'4 · പ്രിവ്യൂയും പങ്കിടലും',language:'ഭാഷ',theme:'പശ്ചാത്തല തീം',relationship:'ഈ ആശംസ ആർക്കാണ്?',callingName:'അവരെ നിങ്ങൾ എന്താണ് വിളിക്കുന്നത്?',recipientName:'സ്വീകർത്താവിന്റെ പേര്',style:'ആശംസയുടെ ശൈലി തിരഞ്ഞെടുക്കുക',mood:'നിങ്ങളുടെ മനോഭാവം',length:'ആശംസയുടെ നീളം',surprise:'സർപ്രൈസ് നില',message:'നിങ്ങളുടെ വ്യക്തിഗത ആശംസ',finalWish:'അവസാന പ്രത്യേക ആശംസ',creator:'സ്വീകർത്താവിന് ക്രിയേറ്റർ ക്രെഡിറ്റ് കാണിക്കണോ?',start:'ആഘോഷം ആരംഭിക്കുക',preview:'ആശംസ കാണുക',generate:'ഷെയർ ലിങ്ക് സൃഷ്ടിക്കുക',copy:'ലിങ്ക് പകർത്തുക',whatsapp:'വാട്സ്ആപ്പിൽ പങ്കിടുക',add:'+ ഓർമ്മ ചേർക്കുക'},
+ bn:{builder:'1 · আপনার শুভেচ্ছা তৈরি করুন',memories:'2 · আপনার ২০২৬ সালের স্মৃতি',final:'3 · শেষ বিবরণ',share:'4 · প্রিভিউ ও শেয়ার',language:'ভাষা',theme:'পটভূমির থিম',relationship:'এই শুভেচ্ছা কার জন্য?',callingName:'আপনি তাঁকে কী নামে ডাকেন?',recipientName:'প্রাপকের নাম',style:'শুভেচ্ছার ধরন বেছে নিন',mood:'আপনার মনের অবস্থা',length:'শুভেচ্ছার দৈর্ঘ্য',surprise:'চমকের মাত্রা',message:'আপনার ব্যক্তিগত শুভেচ্ছা',finalWish:'শেষ বিশেষ শুভেচ্ছা',creator:'প্রাপকের কাছে ক্রিয়েটর ক্রেডিট দেখাবেন?',start:'উদযাপন শুরু করুন',preview:'শুভেচ্ছা দেখুন',generate:'শেয়ার লিংক তৈরি করুন',copy:'লিংক কপি করুন',whatsapp:'হোয়াটসঅ্যাপে শেয়ার করুন',add:'+ স্মৃতি যোগ করুন'},
+ mr:{builder:'1 · तुमच्या शुभेच्छा तयार करा',memories:'2 · तुमच्या 2026 च्या आठवणी',final:'3 · अंतिम तपशील',share:'4 · पूर्वदृश्य आणि शेअर',language:'भाषा',theme:'पार्श्वभूमी थीम',relationship:'या शुभेच्छा कोणासाठी आहेत?',callingName:'तुम्ही त्यांना काय म्हणता?',recipientName:'प्राप्तकर्त्याचे नाव',style:'शुभेच्छेची शैली निवडा',mood:'तुमची मनःस्थिती',length:'शुभेच्छांची लांबी',surprise:'आश्चर्याची पातळी',message:'तुमचा वैयक्तिक संदेश',finalWish:'शेवटची खास शुभेच्छा',creator:'प्राप्तकर्त्याला क्रिएटर क्रेडिट दाखवायचे?',start:'उत्सव सुरू करा',preview:'शुभेच्छा पहा',generate:'शेअर लिंक तयार करा',copy:'लिंक कॉपी करा',whatsapp:'व्हॉट्सअॅपवर शेअर करा',add:'+ आठवण जोडा'},
+ gu:{builder:'1 · તમારી શુભેચ્છા બનાવો',memories:'2 · તમારી 2026ની યાદો',final:'3 · અંતિમ વિગતો',share:'4 · પૂર્વદર્શન અને શેર',language:'ભાષા',theme:'પૃષ્ઠભૂમિ થીમ',relationship:'આ શુભેચ્છા કોના માટે છે?',callingName:'તમે તેમને શું કહીને બોલાવો છો?',recipientName:'મેળવનારનું નામ',style:'શુભેચ્છાની શૈલી પસંદ કરો',mood:'તમારો મૂડ',length:'શુભેચ્છાની લંબાઈ',surprise:'સરપ્રાઇઝનું સ્તર',message:'તમારી વ્યક્તિગત શુભેચ્છા',finalWish:'અંતિમ ખાસ શુભેચ્છા',creator:'મેળવનારને ક્રિએટર ક્રેડિટ બતાવવી?',start:'ઉજવણી શરૂ કરો',preview:'શુભેચ્છા જુઓ',generate:'શેર લિંક બનાવો',copy:'લિંક કૉપી કરો',whatsapp:'વોટ્સએપ પર શેર કરો',add:'+ યાદ ઉમેરો'}
+};
+function applyInterfaceLanguage(code){
+ const t=interfaceText[code]||interfaceText.en;
+ const labelIds={language:'language',theme:'theme',relationship:'relationship',callingName:'callingName',recipientName:'recipientName',style:'style',mood:'mood',length:'length',surprise:'surprise',message:'message',finalWish:'finalWish',creator:'creatorCredit'};
+ Object.entries(labelIds).forEach(([key,id])=>{const el=document.querySelector('label[for="'+id+'"]');if(el)el.textContent=t[key]||interfaceText.en[key];});
+ const headings=[...document.querySelectorAll('#builder h2, main > section.card h2')];
+ const headKeys=['builder','memories','final','share']; headings.slice(0,4).forEach((el,i)=>el.textContent=t[headKeys[i]]||interfaceText.en[headKeys[i]]);
+ const buttons={startButton:'start',previewButton:'preview',generateButton:'generate',copyButton:'copy',whatsappButton:'whatsapp',addMemory:'add'};
+ Object.entries(buttons).forEach(([id,key])=>{if(byId(id))byId(id).textContent=t[key]||interfaceText.en[key];});
+}
+function getLocalizedSuggestion(style, lang) {
+ const bank = localGreetingBank[lang] || localGreetingBank.en;
+ return bank[style] || bank.Emotional;
+}
+
+function getIndiaDateParts(){
+ const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+}
+function updateDateMessage(){
+ const p=getIndiaDateParts();
+ const afterStart = Number(p.year)>2027 || (Number(p.year)===2027 && (Number(p.month)>1 || (Number(p.month)===1 && Number(p.day)>=1)));
+ byId('dateMessage').textContent = afterStart ? 'Happy New Year 2027! 🎆' : 'Happy New Year 2027 in Advance! 🎉';
+}
+updateDateMessage(); setInterval(updateDateMessage,60000);
+applyInterfaceLanguage(byId('language').value);
+function updateCountdown(){
+ const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+ const remaining=target-Date.now();
+ if(remaining<=0){byId('countdown').textContent='2027 is here!';return;}
+ const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),minutes=Math.floor(remaining%3600000/60000),seconds=Math.floor(remaining%60000/1000);
+ byId('countdown').textContent=`${days} days · ${hours} hours · ${minutes} minutes · ${seconds} seconds until 2027`;
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+function addMemory(value=''){
+ const count=byId('memoryList').children.length;
+ 
+ const box=document.createElement('div');box.className='memory';
+ const label=document.createElement('label');label.textContent='MEMORY '+String(count+1).padStart(2,'0');
+ const input=document.createElement('textarea');input.maxLength=240;input.placeholder='Write one special memory...';input.value=value;input.setAttribute('aria-label','Memory '+(count+1));
+ const remove=document.createElement('button');remove.type='button';remove.textContent='Remove memory';remove.addEventListener('click',()=>{box.remove();renumberMemories();});
+ box.append(label,input,remove);byId('memoryList').append(box);renumberMemories();input.focus();
+}
+function renumberMemories(){
+ [...byId('memoryList').children].forEach((box,i)=>{box.querySelector('label').textContent='MEMORY '+String(i+1).padStart(2,'0');box.querySelector('textarea').setAttribute('aria-label','Memory '+(i+1));});
+ byId('memoryCount').textContent=byId('memoryList').children.length+' memories added';
+}
+byId('addMemory').addEventListener('click',()=>addMemory());
+byId('style').addEventListener('change',()=>{
+ const style=byId('style').value;
+ byId('mixPanel').classList.toggle('hidden',style!=='Mix My Feelings');
+ if(suggestions[style])byId('message').value=getLocalizedSuggestion(style,byId('language').value);
+ else if(style==='Mix My Feelings'){const second=byId('secondStyle').value;byId('message').value=getLocalizedSuggestion('Emotional',byId('language').value)+' '+getLocalizedSuggestion(second,byId('language').value);}
+ else if(style==='None of the Above — Write My Own')byId('message').value='';
+ byId('message').dataset.autogenerated = style==='None of the Above — Write My Own' ? 'false' : 'true';
+});
+byId('secondStyle').addEventListener('change',()=>{if(byId('style').value==='Mix My Feelings'){const second=byId('secondStyle').value;byId('message').value=getLocalizedSuggestion('Emotional',byId('language').value)+' '+getLocalizedSuggestion(second,byId('language').value);byId('message').dataset.autogenerated='true';}});
+byId('message').addEventListener('input',()=>{byId('message').dataset.autogenerated='false';});
+byId('relationship').addEventListener('change',()=>{/* Relationship is included in the final greeting; never overwrite the sender's message. */});
+byId('theme').addEventListener('change',e=>document.body.dataset.theme=e.target.value);
+byId('language').addEventListener('change',()=>{
+ document.documentElement.lang=({en:'en',hi:'hi',te:'te',ta:'ta',kn:'kn',ml:'ml',bn:'bn',mr:'mr',gu:'gu'})[byId('language').value]||'en';
+ applyInterfaceLanguage(byId('language').value);
+ const style=byId('style').value;
+ // Only translate a generated suggestion. Never overwrite a message the sender edited.
+ if(byId('message').dataset.autogenerated==='true' && style!=='None of the Above — Write My Own'){
+   if(style==='Mix My Feelings'){
+     const second=byId('secondStyle').value;byId('message').value=getLocalizedSuggestion('Emotional',byId('language').value)+' '+getLocalizedSuggestion(second,byId('language').value);
+   } else {
+     byId('message').value=getLocalizedSuggestion(style,byId('language').value);
+   }
+ }
+});
+
+function collectData(){
+ return {
+  language:byId('language').value,theme:byId('theme').value,
+  relationship:byId('relationship').value,callingName:byId('callingName').value.trim(),
+  recipientName:byId('recipientName').value.trim(),style:byId('style').value,
+  secondStyle:byId('secondStyle').value,mood:byId('mood').value,
+  length:byId('length').value,surprise:byId('surprise').value,
+  message:byId('message').value.trim(),
+  memories:[...byId('memoryList').querySelectorAll('textarea')].map(x=>x.value.trim()).filter(Boolean),
+  finalWish:byId('finalWish').value.trim(),creatorCredit:byId('creatorCredit').value
+ };
+}
+const relationshipOpeners = {
+ en:{Girlfriend:'To someone who brings warmth and joy,',Boyfriend:'To someone who brings warmth and joy,',Wife:'To my wonderful wife,',Husband:'To my wonderful husband,',Mother:'To my dear mother,',Father:'To my dear father,',Brother:'To my dear brother,',Sister:'To my dear sister,','Best Friend':'To my amazing best friend,',Family:'To my dear family,','Teacher/Madam':'With respect and gratitude,','Someone Special':'To someone truly special,'},
+ hi:{Girlfriend:'मेरी ज़िंदगी की प्यारी इंसान के लिए,',Boyfriend:'मेरी ज़िंदगी के खास इंसान के लिए,',Wife:'मेरी प्यारी पत्नी के लिए,',Husband:'मेरे प्यारे जीवनसाथी के लिए,',Mother:'मेरी प्यारी माँ के लिए,',Father:'मेरे प्यारे पापा के लिए,',Brother:'मेरे प्यारे भाई के लिए,',Sister:'मेरी प्यारी बहन के लिए,','Best Friend':'मेरे सबसे अच्छे दोस्त के लिए,',Family:'मेरे प्यारे परिवार के लिए,','Teacher/Madam':'आदर और कृतज्ञता के साथ,','Someone Special':'एक बेहद खास इंसान के लिए,'},
+ te:{Girlfriend:'Na jeevithamlo aanandam nimpe neeku,',Boyfriend:'Na jeevithamlo pratyekamaina neeku,',Wife:'Na priya bharyaku,',Husband:'Na priya bharthaku,',Mother:'Na amma ki,',Father:'Na nanna ki,',Brother:'Na sodharudiki,',Sister:'Na sodhariki,','Best Friend':'Na best friend ki,',Family:'Na kutumbaniki,','Teacher/Madam':'Gauravam mariyu kruthagnathatho,','Someone Special':'Naaku pratyekamaina neeku,'},
+ ta:{Girlfriend:'என் வாழ்வில் மகிழ்ச்சி தருபவருக்கு,',Boyfriend:'என் வாழ்வில் சிறப்பானவருக்கு,',Wife:'என் அன்பு மனைவிக்கு,',Husband:'என் அன்புக் கணவருக்கு,',Mother:'என் அன்பு அம்மாவுக்கு,',Father:'என் அன்பு அப்பாவுக்கு,',Brother:'என் அன்பு சகோதரருக்கு,',Sister:'என் அன்பு சகோதரிக்கு,','Best Friend':'என் சிறந்த நண்பருக்கு,',Family:'என் அன்புக் குடும்பத்திற்கு,','Teacher/Madam':'மரியாதையுடனும் நன்றியுடனும்,','Someone Special':'மிகவும் சிறப்பான ஒருவருக்கு,'},
+ kn:{Girlfriend:'Nanna jeevanakke santosha taruva nimage,',Boyfriend:'Nanna jeevanadalli visheshavaada nimage,',Wife:'Nanna preetiya hendathige,',Husband:'Nanna preetiya gandanige,',Mother:'Nanna preetiya ammanige,',Father:'Nanna preetiya appanige,',Brother:'Nanna preetiya annanige/tammange,',Sister:'Nanna preetiya akkange/thangige,','Best Friend':'Nanna aatmiya snehitanige,',Family:'Nanna preetiya kutumbakke,','Teacher/Madam':'Gaurava mattu krutajnateyinda,','Someone Special':'Nanage visheshavaada nimage,'},
+ ml:{Girlfriend:'എന്റെ ജീവിതത്തിൽ സന്തോഷം നിറയ്ക്കുന്ന വ്യക്തിക്ക്,',Boyfriend:'എന്റെ ജീവിതത്തിലെ പ്രത്യേക വ്യക്തിക്ക്,',Wife:'എന്റെ പ്രിയപ്പെട്ട ഭാര്യയ്ക്ക്,',Husband:'എന്റെ പ്രിയപ്പെട്ട ഭർത്താവിന്,',Mother:'എന്റെ പ്രിയപ്പെട്ട അമ്മയ്ക്ക്,',Father:'എന്റെ പ്രിയപ്പെട്ട അച്ഛന്,',Brother:'എന്റെ പ്രിയപ്പെട്ട സഹോദരന്,',Sister:'എന്റെ പ്രിയപ്പെട്ട സഹോദരിക്ക്,','Best Friend':'എന്റെ ഏറ്റവും നല്ല സുഹൃത്തിന്,',Family:'എന്റെ പ്രിയപ്പെട്ട കുടുംബത്തിന്,','Teacher/Madam':'ആദരവോടെയും നന്ദിയോടെയും,','Someone Special':'എനിക്ക് ഏറെ പ്രിയപ്പെട്ട വ്യക്തിക്ക്,'},
+ bn:{Girlfriend:'আমার জীবনের আনন্দের মানুষটির জন্য,',Boyfriend:'আমার জীবনের বিশেষ মানুষটির জন্য,',Wife:'আমার প্রিয় স্ত্রীর জন্য,',Husband:'আমার প্রিয় স্বামীর জন্য,',Mother:'আমার প্রিয় মায়ের জন্য,',Father:'আমার প্রিয় বাবার জন্য,',Brother:'আমার প্রিয় ভাইয়ের জন্য,',Sister:'আমার প্রিয় বোনের জন্য,','Best Friend':'আমার সেরা বন্ধুর জন্য,',Family:'আমার প্রিয় পরিবারের জন্য,','Teacher/Madam':'শ্রদ্ধা ও কৃতজ্ঞতার সঙ্গে,','Someone Special':'একজন বিশেষ মানুষের জন্য,'},
+ mr:{Girlfriend:'माझ्या आयुष्यात आनंद आणणाऱ्या व्यक्तीसाठी,',Boyfriend:'माझ्या आयुष्यातील खास व्यक्तीसाठी,',Wife:'माझ्या प्रिय पत्नीसाठी,',Husband:'माझ्या प्रिय पतीसाठी,',Mother:'माझ्या प्रिय आईसाठी,',Father:'माझ्या प्रिय बाबांसाठी,',Brother:'माझ्या प्रिय भावासाठी,',Sister:'माझ्या प्रिय बहिणीसाठी,','Best Friend':'माझ्या जिवलग मित्रासाठी,',Family:'माझ्या प्रिय कुटुंबासाठी,','Teacher/Madam':'आदर आणि कृतज्ञतेसह,','Someone Special':'एका खास व्यक्तीसाठी,'},
+ gu:{Girlfriend:'મારા જીવનમાં ખુશી લાવનાર વ્યક્તિ માટે,',Boyfriend:'મારા જીવનની ખાસ વ્યક્તિ માટે,',Wife:'મારી પ્રિય પત્ની માટે,',Husband:'મારા પ્રિય પતિ માટે,',Mother:'મારી વહાલી માતા માટે,',Father:'મારા વહાલા પિતા માટે,',Brother:'મારા વહાલા ભાઈ માટે,',Sister:'મારી વહાલી બહેન માટે,','Best Friend':'મારા ખાસ મિત્ર માટે,',Family:'મારા પ્રિય પરિવાર માટે,','Teacher/Madam':'આદર અને કૃતજ્ઞતા સાથે,','Someone Special':'એક ખાસ વ્યક્તિ માટે,'}
+};
+const moodOpeners = {
+ 'Happy':{en:'Let us welcome the year with smiles and positive energy.',te:'Navvulatho, manchi aalochanalatho kottha samvatsaranni aahwaniddam.',hi:'आइए मुस्कान और सकारात्मक ऊर्जा के साथ नए साल का स्वागत करें।',ta:'புன்னகையுடனும் நல்ல எண்ணங்களுடனும் புத்தாண்டை வரவேற்போம்.',kn:'Naguvu mattu olleya aalochanegalondige hosa varshavannu swagatisona.',ml:'പുഞ്ചിരിയോടെയും നല്ല ചിന്തകളോടെയും പുതുവർഷത്തെ വരവേൽക്കാം.',bn:'হাসি আর ইতিবাচক মনোভাব নিয়ে নতুন বছরকে স্বাগত জানাই।',mr:'चला, हसू आणि सकारात्मक ऊर्जेने नव्या वर्षाचे स्वागत करूया.',gu:'ચાલો, સ્મિત અને સકારાત્મક ઊર્જા સાથે નવા વર્ષનું સ્વાગત કરીએ.'},
+ 'Emotional':{en:'As one year turns into another, I am sending you warm thoughts from my heart.',te:'Oka samvatsaram mugisi kotthadi modalavuthunna ee samayamlo, hrudayapoorvaka shubhakankshalu.',hi:'एक साल से नए साल की ओर बढ़ते हुए, दिल से तुम्हारे लिए ढेर सारी शुभकामनाएँ।',ta:'ஒரு ஆண்டு முடிந்து புதிய ஆண்டு தொடங்கும் இந்த நேரத்தில், மனமார்ந்த வாழ்த்துகள்.',kn:'Ondu varsha mugidu hosa varsha aarambhavaaguvaga, hrudayapoorvaka shubhashayagalu.',ml:'ഒരു വർഷം അവസാനിച്ച് പുതിയത് തുടങ്ങുമ്പോൾ ഹൃദയം നിറഞ്ഞ ആശംസകൾ.',bn:'এক বছর পেরিয়ে নতুন বছর শুরুতে তোমার জন্য রইল হৃদয়ের উষ্ণ শুভেচ্ছা।',mr:'एक वर्ष संपून नवे वर्ष सुरू होताना मनापासून शुभेच्छा.',gu:'એક વર્ષ પૂરું થઈ નવું વર્ષ શરૂ થાય ત્યારે હૃદયપૂર્વક શુભેચ્છાઓ.'},
+ 'Romantic':{en:'May the coming year give us more moments to cherish together.',te:'Vachche samvatsaram manam kalisi gurthunchukune madhuramaina kshanalu ivvali.',hi:'आने वाला साल हमें साथ में और भी खूबसूरत पल दे।',ta:'வரும் ஆண்டு நாம் சேர்ந்து நினைவுகூரும் இனிய தருணங்களைத் தரட்டும்.',kn:'Mundina varsha naavu joteyagi nenapittukolluva sundara kshanagalannu tarali.',ml:'വരുന്ന വർഷം നമുക്ക് ഒരുമിച്ച് ഓർക്കാൻ കൂടുതൽ മനോഹര നിമിഷങ്ങൾ നൽകട്ടെ.',bn:'আগামী বছর আমাদের একসঙ্গে আরও সুন্দর মুহূর্ত উপহার দিক।',mr:'येणारे वर्ष आपल्याला एकत्रित सुंदर क्षण देवो.',gu:'આવનારું વર્ષ આપણને સાથે યાદગાર પળો આપે.'},
+ 'Nostalgic':{en:'I will always value the memories we made and the moments still waiting for us.',te:'Manam kalisi gadipina gnapakalanu eppatiki viluvaga dachukuntaanu.',hi:'हमारी साथ बिताई यादें हमेशा अनमोल रहेंगी, और आगे कई नई यादें बनेंगी।',ta:'நாம் பகிர்ந்த நினைவுகள் என்றும் மதிப்பானவை; இன்னும் பல இனிய தருணங்கள் காத்திருக்கின்றன.',kn:'Naavu hanchikonda nenapugalu endigu amoolyavaagiruttave; innu hosa nenapugalu kaayuttive.',ml:'നാം പങ്കിട്ട ഓർമ്മകൾ എന്നും വിലപ്പെട്ടതാണ്; ഇനിയും മനോഹര നിമിഷങ്ങൾ വരട്ടെ.',bn:'আমাদের ভাগ করে নেওয়া স্মৃতিগুলো সবসময় মূল্যবান; সামনে আরও সুন্দর মুহূর্ত আসুক।',mr:'आपल्या आठवणी नेहमीच अनमोल राहतील; पुढे आणखी सुंदर क्षण येवोत.',gu:'આપણી સાથેની યાદો હંમેશાં અમૂલ્ય રહેશે; આગળ વધુ સુંદર પળો આવે.'},
+ 'Hopeful':{en:'May this new chapter open doors to fresh hope and beautiful possibilities.',te:'Ee kottha chapter kottha aashalaku, manchi avakasalaku daari tiyali.',hi:'यह नया अध्याय नई उम्मीदों और खूबसूरत अवसरों के द्वार खोले।',ta:'இந்தப் புதிய அத்தியாயம் புதிய நம்பிக்கைகளுக்கும் வாய்ப்புகளுக்கும் வழி திறக்கட்டும்.',kn:'Ee hosa adhyaya hosa aashegalu mattu avakashagalige daari maadali.',ml:'ഈ പുതിയ അധ്യായം പുതിയ പ്രതീക്ഷകൾക്കും അവസരങ്ങൾക്കും വഴിതുറക്കട്ടെ.',bn:'এই নতুন অধ্যায় নতুন আশা ও সুন্দর সম্ভাবনার দরজা খুলে দিক।',mr:'हा नवा अध्याय नव्या आशा आणि सुंदर संधींची दारे उघडो.',gu:'આ નવો અધ્યાય નવી આશા અને સુંદર તકોના દ્વાર ખોલે.'},
+ 'Missing Someone':{en:'Even across distance, you are remembered with warmth and care.',te:'Dooramga unna kuda ninnu aapyaayathatho gurthuchesukuntunnanu.',hi:'दूरी चाहे जितनी हो, तुम्हें अपनापन और प्यार से याद किया जाता है।',ta:'தூரம் இருந்தாலும், அன்புடனும் அக்கறையுடனும் உன்னை நினைக்கிறேன்.',kn:'Doora iddaroo ninnannu preeti mattu kaalajiyinda nenapisikolluttene.',ml:'ദൂരെയായാലും സ്നേഹത്തോടെയും കരുതലോടെയും നിന്നെ ഓർക്കുന്നു.',bn:'দূরে থাকলেও তোমাকে স্নেহ আর যত্নের সঙ্গে মনে রাখা হয়।',mr:'अंतर कितीही असले तरी तुझी आठवण आपुलकीने येते.',gu:'અંતર હોવા છતાં તને પ્રેમ અને લાગણીથી યાદ કરું છું.'}
+};
+const longAdditions = {
+ en:'May every month bring a fresh reason to learn, laugh, grow, and make memories worth keeping.',
+ hi:'हर महीना सीखने, मुस्कुराने, आगे बढ़ने और खूबसूरत यादें बनाने का नया कारण लेकर आए।',
+ te:'Prathi nela nerchukovadaniki, navvadaniki, edagadaniki, madhuramaina gnapakalu srushtinchadaniki kottha avakasam ivvali.',
+ ta:'ஒவ்வொரு மாதமும் கற்றுக்கொள்ளவும் சிரிக்கவும் வளரவும் அழகான நினைவுகளை உருவாக்கவும் புதிய வாய்ப்புகளைத் தரட்டும்.',
+ kn:'Prati tingalu kaliyalu, nagalu, belayalu mattu sundara nenapugalannu maadalu hosa avakasha tarali.',
+ ml:'ഓരോ മാസവും പഠിക്കാനും ചിരിക്കാനും വളരാനും മനോഹര ഓർമ്മകൾ സൃഷ്ടിക്കാനും പുതിയ അവസരങ്ങൾ നൽകട്ടെ.',
+ bn:'প্রতিটি মাস শেখা, হাসা, বেড়ে ওঠা এবং সুন্দর স্মৃতি তৈরির নতুন কারণ নিয়ে আসুক।',
+ mr:'प्रत्येक महिना शिकण्याची, हसण्याची, प्रगती करण्याची आणि सुंदर आठवणी निर्माण करण्याची नवी संधी देवो.',
+ gu:'દરેક મહિનો શીખવા, હસવા, આગળ વધવા અને સુંદર યાદો બનાવવા નવી તક લાવે.'
+};
+const surpriseLines = {
+ 'Simple Surprise':{en:'A little wish, sent with care. Happy 2027!',hi:'एक छोटी-सी शुभकामना, ढेर सारी अपनापन के साथ। नववर्ष मुबारक!',te:'Chinna korika, chala aapyaayatha tho. Happy New Year 2027!',ta:'அன்புடன் ஒரு சிறிய வாழ்த்து. இனிய 2027!',kn:'Preetiyinda ondu chikka shubhashaya. Hosa varshada shubhashayagalu!',ml:'സ്നേഹത്തോടെ ഒരു ചെറിയ ആശംസ. പുതുവത്സരാശംസകൾ!',bn:'ভালোবাসা মেশানো ছোট্ট শুভেচ্ছা। শুভ নববর্ষ!',mr:'आपुलकीने दिलेली एक छोटी शुभेच्छा. नववर्षाच्या शुभेच्छा!',gu:'લાગણીભરી એક નાની શુભેચ્છા. નવું વર્ષ મુબારક!'},
+ 'Special Surprise':{en:'✦ Here is to a year full of beautiful surprises and moments to remember. ✦',hi:'✦ यह साल खूबसूरत सरप्राइज़ और यादगार पलों से भरा हो। ✦',te:'✦ Ee samvatsaram andamaina surprises, madhuramaina gnapakalatho nindali. ✦',ta:'✦ இந்த ஆண்டு அழகான ஆச்சரியங்களாலும் நினைவுகூரும் தருணங்களாலும் நிறையட்டும். ✦',kn:'✦ Ee varsha sundara aashcharyagalu mattu nenapina kshanagalinda tumbirali. ✦',ml:'✦ ഈ വർഷം മനോഹരമായ അത്ഭുതങ്ങളും ഓർമ്മിക്കാവുന്ന നിമിഷങ്ങളും നിറയട്ടെ. ✦',bn:'✦ এই বছর সুন্দর চমক আর মনে রাখার মতো মুহূর্তে ভরে উঠুক। ✦',mr:'✦ हे वर्ष सुंदर आश्चर्यांनी आणि आठवणीत राहणाऱ्या क्षणांनी भरलेले असो. ✦',gu:'✦ આ વર્ષ સુંદર સરપ્રાઇઝ અને યાદગાર પળોથી ભરેલું રહે. ✦'},
+ 'Ultimate Surprise':{en:'✨ A whole new chapter is waiting for you. Make 2027 unforgettable! ✨',hi:'✨ एक नया अध्याय तुम्हारा इंतज़ार कर रहा है। 2027 को यादगार बनाओ! ✨',te:'✨ Oka kottha chapter nee kosam eduruchusthondi. 2027 ni marichipoleni samvatsaramga marchuko! ✨',ta:'✨ ஒரு புதிய அத்தியாயம் உனக்காக காத்திருக்கிறது. 2027-ஐ மறக்க முடியாத ஆண்டாக்கு! ✨',kn:'✨ Hosa adhyaya nimage kaayuttide. 2027 annu mareyalagada varshavaagisi! ✨',ml:'✨ ഒരു പുതിയ അധ്യായം നിന്നെ കാത്തിരിക്കുന്നു. 2027 മറക്കാനാവാത്ത വർഷമാക്കൂ! ✨',bn:'✨ একটি নতুন অধ্যায় তোমার অপেক্ষায়। ২০২৭-কে স্মরণীয় করে তোলো! ✨',mr:'✨ एक नवा अध्याय तुझी वाट पाहत आहे. २०२७ अविस्मरणीय बनव! ✨',gu:'✨ એક નવો અધ્યાય તારી રાહ જુએ છે. 2027ને યાદગાર બનાવ! ✨'}
+};
+
+function renderGreeting(d){
+ const lang=d.language||'en';
+ const greeting=d.message || getLocalizedSuggestion(d.style||'Emotional',lang);
+ const name=[d.callingName,d.recipientName].filter(Boolean).join(' · ');
+ const opener=(relationshipOpeners[lang]||relationshipOpeners.en)[d.relationship]||'';
+ const moodLine=(moodOpeners[d.mood]||moodOpeners.Happy)[lang] || moodOpeners[d.mood]?.en || '';
+ let body=greeting;
+ if(d.length==='Short & Sweet') body=greeting.split(/(?<=[.!?।])\s+/u).slice(0,2).join(' ');
+ if(d.length==='Long & Detailed') body=greeting+'\n\n'+moodLine+' '+(longAdditions[lang]||longAdditions.en);
+ if(d.length==='Medium' && moodLine && d.mood!=='Happy') body+='\n\n'+moodLine;
+ if(d.length==='Short & Sweet' && moodLine && d.mood!=='Happy') body=body.replace(/[.!?।]?\s*$/u,'')+' — '+moodLine;
+ if(d.length==='My Own Message' && !d.message) body='';
+ if(d.mood==='Missing Someone' && d.length!=='Long & Detailed' && !/distance|miss|dooram|தூரம்|दूर|দূর|દૂર|അകലെ/i.test(body)) body+='\n\n'+moodLine;
+ if(d.mood==='Nostalgic' && d.length!=='Long & Detailed' && !/memories|gnapaka|நினைவு|याद|સ્મૃતિ|স্মৃতি|ഓർമ്മ/i.test(body)) body+='\n\n'+moodLine;
+ const surprise = surpriseLines[d.surprise] ? '\n\n'+(surpriseLines[d.surprise][lang]||surpriseLines[d.surprise].en) : '';
+ const memories=d.memories?.length ? '\n\n2026 · YOUR MEMORIES\n'+d.memories.map((m,i)=>`MEMORY ${String(i+1).padStart(2,'0')}\n${m}`).join('\n\n') : '';
+ const credit=d.creatorCredit==='yes' ? '\n\nExperience created by @Anjii_vibes_' : '';
+ return `🎆 HAPPY NEW YEAR 2027 🎆\n\n${name?name+'\n\n':''}${opener?opener+'\n\n':''}${body}${surprise}${memories}\n\n${d.finalWish||''}${credit}`;
+}
+function showPreview(){
+ const d=collectData();
+ byId('preview').textContent=renderGreeting(d);
+ byId('preview').classList.remove('hidden');
+ byId('preview').setAttribute('tabindex','-1');
+ byId('preview').focus();
+}
+
+byId('previewButton').addEventListener('click',showPreview);
+
+// Uses the speech engine and voices already installed on the visitor's device.
+// No audio file is generated, uploaded, or stored by this feature.
+const speechLanguageTags = {
+ en: ['en-IN','en-GB','en-US'],
+ hi: ['hi-IN'], te: ['te-IN'], ta: ['ta-IN'], kn: ['kn-IN'],
+ ml: ['ml-IN'], bn: ['bn-IN'], mr: ['mr-IN'], gu: ['gu-IN']
+};
+function findLocalVoice(languageCode) {
+ const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+ const wanted = speechLanguageTags[languageCode] || ['en-IN','en'];
+ for (const tag of wanted) {
+   const exact = voices.find(v => v.lang.toLowerCase() === tag.toLowerCase());
+   if (exact) return exact;
+ }
+ const prefixes = wanted.map(x => x.split('-')[0].toLowerCase());
+ return voices.find(v => prefixes.includes((v.lang || '').split('-')[0].toLowerCase())) || null;
+}
+function setupSpeechControls(prefix, getText, languageCode) {
+ const received = prefix === 'listenReceived';
+ const listen = byId(received ? 'listenReceivedButton' : 'listenPreviewButton');
+ const pause = byId(received ? 'pauseReceivedButton' : 'pauseSpeechButton');
+ const resume = byId(received ? 'resumeReceivedButton' : 'resumeSpeechButton');
+ const stop = byId(received ? 'stopReceivedButton' : 'stopSpeechButton');
+ const status = byId(received ? 'receivedSpeechStatus' : 'speechStatus');
+ if (!listen || !window.speechSynthesis || !('SpeechSynthesisUtterance' in window)) {
+   if (listen) listen.disabled = true;
+   if (status) status.textContent = 'Speech reading is not supported by this browser.';
+   return;
+ }
+ function updateButtons() {
+   const speaking = speechSynthesis.speaking;
+   const paused = speechSynthesis.paused;
+   pause.disabled = !speaking || paused;
+   resume.disabled = !speaking || !paused;
+   stop.disabled = !speaking;
+ }
+ listen.addEventListener('click', () => {
+   const text = getText().trim();
+   if (!text) { status.textContent = 'Please create or preview a greeting first.'; return; }
+   speechSynthesis.cancel();
+   const utterance = new SpeechSynthesisUtterance(text);
+   const code = languageCode();
+   const voice = findLocalVoice(code);
+   utterance.lang = (voice && voice.lang) || (speechLanguageTags[code] || ['en-IN'])[0];
+   if (voice) utterance.voice = voice;
+   utterance.rate = 0.92;
+   utterance.pitch = 1;
+   utterance.onstart = () => {
+     status.textContent = voice
+       ? 'Reading with a voice available on this device.'
+       : 'No matching local voice was found. Trying the device default voice; pronunciation may vary.';
+     updateButtons();
+   };
+   utterance.onend = () => { status.textContent = 'Finished reading the greeting.'; updateButtons(); };
+   utterance.onerror = () => { status.textContent = 'The device speech engine could not read this greeting.'; updateButtons(); };
+   speechSynthesis.speak(utterance);
+   updateButtons();
+ });
+ pause.addEventListener('click', () => { speechSynthesis.pause(); updateButtons(); status.textContent = 'Reading paused.'; });
+ resume.addEventListener('click', () => { speechSynthesis.resume(); updateButtons(); status.textContent = 'Reading resumed.'; });
+ stop.addEventListener('click', () => { speechSynthesis.cancel(); updateButtons(); status.textContent = 'Reading stopped.'; });
+ window.speechSynthesis.addEventListener?.('voiceschanged', updateButtons);
+}
+setupSpeechControls('listenPreview', () => byId('preview').textContent, () => byId('language').value);
+setupSpeechControls('listenReceived', () => byId('receivedGreeting').textContent, () => {
+ const params = new URLSearchParams(location.hash.slice(1));
+ try { return fromBase64Url(params.get('greeting') || '').language || 'en'; } catch { return 'en'; }
+});
+function toBase64Url(obj){
+ const bytes=new TextEncoder().encode(JSON.stringify(obj));
+ let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));
+ return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function fromBase64Url(value){
+ const base=value.replace(/-/g,'+').replace(/_/g,'/');
+ const padded=base+'='.repeat((4-base.length%4)%4);
+ const binary=atob(padded);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+// A previously generated link must never be reused after the sender edits the form.
+document.querySelectorAll('#builder input, #builder select, #builder textarea, #memoryList textarea').forEach(el=>{
+ el.addEventListener('input',()=>{generatedLink='';});
+ el.addEventListener('change',()=>{generatedLink='';});
+});
+function makeShareLink(){
+ const d=collectData();
+ if(!d.message && d.length==='My Own Message'){byId('shareStatus').textContent='Please write your own greeting before generating a link.';byId('message').focus();return '';}
+
+ const url=location.href.split('#')[0]+'#greeting='+toBase64Url(d);
+ if(url.length>7500){byId('shareStatus').textContent='This greeting makes a very long link. Please shorten the message or memories.';return '';}
+ generatedLink=url;return url;
+}
+byId('generateButton').addEventListener('click',()=>{
+ const url=makeShareLink();if(url)byId('shareStatus').textContent='Your personal greeting link is ready. Copy it or share it on WhatsApp.';
+});
+byId('copyButton').addEventListener('click',async()=>{
+ const url=makeShareLink();if(!url)return;
+ try{await navigator.clipboard.writeText(url);byId('shareStatus').textContent='Your greeting link has been copied.';}
+ catch(err){byId('shareStatus').textContent='Automatic copy is unavailable in this browser. Use Generate Share Link, then copy the page address from the browser address bar.';}
+});
+byId('whatsappButton').addEventListener('click',()=>{
+ const url=makeShareLink();if(url){const opened=window.open('https://wa.me/?text='+encodeURIComponent('A New Year 2027 surprise for you: '+url),'_blank','noopener,noreferrer');if(!opened)byId('shareStatus').textContent='Your link is ready. Pop-up was blocked; use Copy Link instead.';}
+});
+byId('startButton').addEventListener('click',()=>{if(window.launchNewYearFireworks)window.launchNewYearFireworks();byId('builder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+
+
+
+// Lightweight, decorative fireworks bursts. No sound; disabled for reduced-motion users.
+(function setupFireworks(){
+ const canvas=byId('fireworksCanvas');
+ if(!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const ctx=canvas.getContext('2d'); if(!ctx) return;
+ let w=0,h=0,particles=[],running=false,raf=0;
+ const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
+ resize();addEventListener('resize',resize,{passive:true});
+ function burst(x,y){if(!running){running=true;raf=requestAnimationFrame(frame);}const hue=Math.floor(Math.random()*360),count=42+Math.floor(Math.random()*22);for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=1.4+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*30,max:85,size:1.4+Math.random()*2.2,hue});}}
+ function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 100% 70%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;if(particles.length){raf=requestAnimationFrame(frame);}else{running=false;ctx.clearRect(0,0,w,h);}}
+ function launchShow(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const points=[[.18,.28],[.78,.22],[.5,.38],[.3,.48],[.7,.5],[.52,.2]];points.forEach((pt,i)=>setTimeout(()=>burst(w*pt[0],h*pt[1]),i*430));if(!running){running=true;raf=requestAnimationFrame(frame);}}
+ window.launchNewYearFireworks=launchShow;
+})();
+
+function openReceiver(data){
+ document.body.dataset.theme=data.theme||'gold';
+ if(window.launchNewYearFireworks)window.launchNewYearFireworks();
+ document.querySelectorAll('main > section.card').forEach(section=>{if(section.id!=='receiver')section.classList.add('hidden');});
+ byId('receiver').classList.remove('hidden');
+ byId('receivedGreeting').textContent=renderGreeting(data);
+ byId('builder').classList.add('hidden');
+ document.title='A New Year surprise for you';
+ window.receivedData=data;
+}
+byId('replayButton').addEventListener('click',()=>{
+ if(window.receivedData)byId('receivedGreeting').textContent=renderGreeting(window.receivedData);
+});
+byId('createOwnButton').addEventListener('click',()=>{location.href=location.href.split('#')[0];});
+if(location.hash.startsWith('#greeting=')){
+ try{const payload=location.hash.slice('#greeting='.length);const data=fromBase64Url(payload);
+  if(!data || typeof data!=='object' || Array.isArray(data) || !Array.isArray(data.memories) || data.memories.some(m=>typeof m!=='string'||m.length>240) || typeof data.message!=='string' || data.message.length>1800 || typeof data.finalWish!=='string' || data.finalWish.length>500 || !['en','hi','te','ta','kn','ml','bn','mr','gu'].includes(data.language) || !['gold','purple','blue','rose'].includes(data.theme) || !['Girlfriend','Boyfriend','Wife','Husband','Mother','Father','Brother','Sister','Best Friend','Family','Teacher/Madam','Someone Special'].includes(data.relationship) || typeof data.callingName!=='string' || data.callingName.length>50 || typeof data.recipientName!=='string' || data.recipientName.length>60 || !['Romantic','Emotional','Cute','Heart-touching','Funny','Inspirational','Friendship','Sweet & Lovely','Respectful','Dramatic','Deep & Meaningful','Mix My Feelings','None of the Above — Write My Own'].includes(data.style) || !['Happy','Emotional','Romantic','Nostalgic','Hopeful','Missing Someone'].includes(data.mood) || !['Short & Sweet','Medium','Long & Detailed','My Own Message'].includes(data.length) || !['Simple Surprise','Special Surprise','Ultimate Surprise'].includes(data.surprise) || !['Romantic','Emotional','Cute','Funny','Heart-touching','Inspirational','Sweet & Lovely'].includes(data.secondStyle) || !['yes','no'].includes(data.creatorCredit))throw new Error('Invalid greeting');
+  openReceiver(data);
+ }catch(err){byId('shareStatus').textContent='This greeting link is invalid or incomplete. Ask the sender to create a new link.';}
+}
+</script>
+</body>
+</html>
