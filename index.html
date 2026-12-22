@@ -42,13 +42,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 a{color:var(--gold)}
 @media(prefers-reduced-motion:no-preference){.stars{animation:twinkle 3s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.55}to{opacity:1}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
-
-/* Celebration fireworks overlay */
-#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 </style>
 </head>
 <body data-theme="gold">
-<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 <main>
 <header class="hero">
  <div class="eyebrow">A LITTLE NEW YEAR UNIVERSE · MADE WITH CARE</div>
@@ -432,6 +428,37 @@ const surpriseLines = {
  'Ultimate Surprise':{en:'✨ A whole new chapter is waiting for you. Make 2027 unforgettable! ✨',hi:'✨ एक नया अध्याय तुम्हारा इंतज़ार कर रहा है। 2027 को यादगार बनाओ! ✨',te:'✨ Oka kottha chapter nee kosam eduruchusthondi. 2027 ni marichipoleni samvatsaramga marchuko! ✨',ta:'✨ ஒரு புதிய அத்தியாயம் உனக்காக காத்திருக்கிறது. 2027-ஐ மறக்க முடியாத ஆண்டாக்கு! ✨',kn:'✨ Hosa adhyaya nimage kaayuttide. 2027 annu mareyalagada varshavaagisi! ✨',ml:'✨ ഒരു പുതിയ അധ്യായം നിന്നെ കാത്തിരിക്കുന്നു. 2027 മറക്കാനാവാത്ത വർഷമാക്കൂ! ✨',bn:'✨ একটি নতুন অধ্যায় তোমার অপেক্ষায়। ২০২৭-কে স্মরণীয় করে তোলো! ✨',mr:'✨ एक नवा अध्याय तुझी वाट पाहत आहे. २०२७ अविस्मरणीय बनव! ✨',gu:'✨ એક નવો અધ્યાય તારી રાહ જુએ છે. 2027ને યાદગાર બનાવ! ✨'}
 };
 
+const relationshipHeartLines = {
+ en:{
+  Girlfriend:'Your kindness, laughter, and the little things you do make ordinary days brighter. I hope this year gives you the same warmth you bring into my life.',
+  Boyfriend:'Thank you for being someone I can laugh with, learn with, and count on. May this year bring you confidence, joy, and dreams coming true.',
+  Wife:'Thank you for the care, patience, and countless little moments that make our life meaningful. May we keep building beautiful memories together.',
+  Husband:'Thank you for standing beside me through ordinary days and important moments. May the year ahead bring our family peace, laughter, and new memories.',
+  Mother:'So much of what is good in me began with your love, patience, and guidance. I hope this year brings you the comfort and happiness you deserve.',
+  Father:'Your guidance and quiet support have meant more than words can say. May this year bring you good health, peace of mind, and many proud moments.',
+  Brother:'May we keep sharing jokes, helping each other, and making memories only siblings understand. Wishing you a year full of wins and laughter.',
+  Sister:'Thank you for the laughter, honesty, and memories that make having you as my sister so special. May your year be full of lovely surprises.',
+  'Best Friend':'Thank you for every honest conversation, every laugh, and every time you showed up. I hope our friendship collects even more unforgettable memories this year.',
+  Family:'May our home be filled with patience, good health, shared laughter, and time together. Whatever the year brings, may we keep supporting one another.',
+  'Teacher/Madam':'Thank you for sharing your knowledge, patience, and encouragement. May the year ahead bring you respect, good health, and the satisfaction of seeing lives grow.',
+  'Someone Special':'There is something lovely about having you in my world. I hope 2027 brings you opportunities, peaceful days, and moments that remind you how valued you are.'
+ },
+ te:{
+  Girlfriend:'Nee navvu, nee manchithanam, nuvvu chese chinna chinna panulu naa rojuni andamga chesthayi. Nuvvu naaku iche aanandam laage, ee samvatsaram neeku kuda santosham ivvali.',
+  Boyfriend:'Naatho navvagalige, nannu ardham chesukune vyakthiga unnanduku thanks. Ee samvatsaram nee aashalaku dhairyam, nee prayathnalaku manchi phalithalu ravali.',
+  Wife:'Mana jeevithanni andamga chese nee prema, opika, chinna chinna care-ku thanks. Ee samvatsaram manam kalisi marinni madhuramaina gnapakalu srushtinchukundham.',
+  Husband:'Prathi paristhithilo naa pakkana nilabadinanduku thanks. Ee kottha samvatsaram mana jeevithamlo prashanthatha, navvulu, marinni andamaina gnapakalu teesukuravali.',
+  Mother:'Nee prema, opika, nerpinchina viluvalu naa jeevithaniki balam. Ee samvatsaram neeku aarogyam, prashanthatha, nuvvu arhichina santosham andinchali.',
+  Father:'Nee salahalu, nee mounamaina support naaku entho viluvainavi. Ee samvatsaram neeku manchi arogyam, manasshanthi, garvapade kshanalu ivvali.',
+  Brother:'Mana jokes, chinna godavalu, okariki okaram ichukune support eppatiki alage undali. Ee samvatsaram neeku vijayalu, santosham, navvulu nimpali.',
+  Sister:'Nee navvulu, nijayithee, manchi salahalu naa jeevithamlo pratyekam. Ee samvatsaram nee kalalanni mellaga nijam kavali.',
+  'Best Friend':'Prathi kaburu, prathi navvu, avasaramaina appudu nuvvu ichina support marchipolenu. Ee samvatsaram mana friendship-ku marinni goppa gnapakalu ravali.',
+  Family:'Mana intlo aarogyam, prema, opika, kalisi navvukune kshanalu eppudu ninduga undali. Ee samvatsaram manam okariki okaram andaga undali.',
+  'Teacher/Madam':'Mee bodhana, opika, protsaham maaku entho upayogapaddayi. Ee samvatsaram meeku aarogyam, gauravam, santhripthi kalagalani korukuntunnanu.',
+  'Someone Special':'Naa prapanchamlo nee uniki oka pratyekamaina aanandam. Ee samvatsaram neeku manchi avakasalu, prashanthamaina rojulu, viluvaina kshanalu ivvali.'
+ }
+};
+
 function renderGreeting(d){
  const lang=d.language||'en';
  const greeting=d.message || getLocalizedSuggestion(d.style||'Emotional',lang);
@@ -439,8 +466,10 @@ function renderGreeting(d){
  const opener=(relationshipOpeners[lang]||relationshipOpeners.en)[d.relationship]||'';
  const moodLine=(moodOpeners[d.mood]||moodOpeners.Happy)[lang] || moodOpeners[d.mood]?.en || '';
  let body=greeting;
+ const personalLine=(relationshipHeartLines[lang]||{})[d.relationship] || '';
  if(d.length==='Short & Sweet') body=greeting.split(/(?<=[.!?।])\s+/u).slice(0,2).join(' ');
- if(d.length==='Long & Detailed') body=greeting+'\n\n'+moodLine+' '+(longAdditions[lang]||longAdditions.en);
+ if(d.length==='Long & Detailed') body=greeting+'\n\n'+personalLine+'\n\n'+moodLine+' '+(longAdditions[lang]||longAdditions.en);
+ if(d.length==='Medium' && personalLine) body+='\n\n'+personalLine;
  if(d.length==='Medium' && moodLine && d.mood!=='Happy') body+='\n\n'+moodLine;
  if(d.length==='Short & Sweet' && moodLine && d.mood!=='Happy') body=body.replace(/[.!?।]?\s*$/u,'')+' — '+moodLine;
  if(d.length==='My Own Message' && !d.message) body='';
@@ -470,13 +499,14 @@ const speechLanguageTags = {
 };
 function findLocalVoice(languageCode) {
  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
- const wanted = speechLanguageTags[languageCode] || ['en-IN','en'];
+ const wanted = speechLanguageTags[languageCode] || ['en-IN','en-GB','en-US'];
  for (const tag of wanted) {
-   const exact = voices.find(v => v.lang.toLowerCase() === tag.toLowerCase());
+   const exact = voices.find(v => (v.lang || '').toLowerCase() === tag.toLowerCase());
    if (exact) return exact;
  }
  const prefixes = wanted.map(x => x.split('-')[0].toLowerCase());
- return voices.find(v => prefixes.includes((v.lang || '').split('-')[0].toLowerCase())) || null;
+ return voices.find(v => prefixes.includes((v.lang || '').split('-')[0].toLowerCase())) ||
+        voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || voices[0] || null;
 }
 function setupSpeechControls(prefix, getText, languageCode) {
  const received = prefix === 'listenReceived';
@@ -485,44 +515,88 @@ function setupSpeechControls(prefix, getText, languageCode) {
  const resume = byId(received ? 'resumeReceivedButton' : 'resumeSpeechButton');
  const stop = byId(received ? 'stopReceivedButton' : 'stopSpeechButton');
  const status = byId(received ? 'receivedSpeechStatus' : 'speechStatus');
- if (!listen || !window.speechSynthesis || !('SpeechSynthesisUtterance' in window)) {
+ if (!listen || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
    if (listen) listen.disabled = true;
-   if (status) status.textContent = 'Speech reading is not supported by this browser.';
+   if (status) status.textContent = 'Speech reading is not supported in this browser. Try the latest Chrome or Microsoft Edge.';
    return;
  }
+ const synth = window.speechSynthesis;
+ let active = false;
  function updateButtons() {
-   const speaking = speechSynthesis.speaking;
-   const paused = speechSynthesis.paused;
-   pause.disabled = !speaking || paused;
-   resume.disabled = !speaking || !paused;
-   stop.disabled = !speaking;
+   const speaking = synth.speaking;
+   const paused = synth.paused;
+   if (pause) pause.disabled = !speaking || paused;
+   if (resume) resume.disabled = !speaking || !paused;
+   if (stop) stop.disabled = !speaking && !active;
+ }
+ function splitForSpeech(value) {
+   const clean = value.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ').replace(/\s+/g, ' ').trim();
+   if (!clean) return [];
+   const chunks = [];
+   let remaining = clean;
+   while (remaining.length > 220) {
+     let cut = remaining.lastIndexOf(' ', 220);
+     if (cut < 80) cut = 220;
+     chunks.push(remaining.slice(0, cut));
+     remaining = remaining.slice(cut).trim();
+   }
+   if (remaining) chunks.push(remaining);
+   return chunks;
  }
  listen.addEventListener('click', () => {
    const text = getText().trim();
    if (!text) { status.textContent = 'Please create or preview a greeting first.'; return; }
-   speechSynthesis.cancel();
-   const utterance = new SpeechSynthesisUtterance(text);
+   synth.cancel();
+   active = true;
+   status.textContent = 'Preparing the device voice…';
    const code = languageCode();
-   const voice = findLocalVoice(code);
-   utterance.lang = (voice && voice.lang) || (speechLanguageTags[code] || ['en-IN'])[0];
-   if (voice) utterance.voice = voice;
-   utterance.rate = 0.92;
-   utterance.pitch = 1;
-   utterance.onstart = () => {
-     status.textContent = voice
-       ? 'Reading with a voice available on this device.'
-       : 'No matching local voice was found. Trying the device default voice; pronunciation may vary.';
+   const chunks = splitForSpeech(text);
+   let index = 0;
+   let voice = null;
+   const lang = (speechLanguageTags[code] || ['en-IN'])[0];
+   const speakNext = () => {
+     if (!active || index >= chunks.length) {
+       active = false;
+       status.textContent = 'Finished reading the greeting.';
+       updateButtons();
+       return;
+     }
+     const utterance = new SpeechSynthesisUtterance(chunks[index++]);
+     voice = findLocalVoice(code);
+     utterance.lang = (voice && voice.lang) || lang;
+     if (voice) utterance.voice = voice;
+     utterance.rate = 0.92;
+     utterance.pitch = 1;
+     utterance.onstart = () => {
+       status.textContent = voice
+         ? 'Reading with a voice installed on this laptop.'
+         : 'No matching language voice found. Trying the laptop default voice.';
+       updateButtons();
+     };
+     utterance.onend = speakNext;
+     utterance.onerror = (event) => {
+       active = false;
+       status.textContent = 'Voice playback failed (' + (event.error || 'speech error') + '). Check laptop sound and installed speech voices.';
+       updateButtons();
+     };
+     synth.speak(utterance);
      updateButtons();
    };
-   utterance.onend = () => { status.textContent = 'Finished reading the greeting.'; updateButtons(); };
-   utterance.onerror = () => { status.textContent = 'The device speech engine could not read this greeting.'; updateButtons(); };
-   speechSynthesis.speak(utterance);
-   updateButtons();
+   // Chrome on Windows can return an empty voice list until voiceschanged fires.
+   const voices = synth.getVoices();
+   if (voices.length) speakNext();
+   else {
+     let started = false;
+     const begin = () => { if (!started && active) { started = true; synth.removeEventListener?.('voiceschanged', begin); speakNext(); } };
+     synth.addEventListener?.('voiceschanged', begin);
+     setTimeout(begin, 900);
+   }
  });
- pause.addEventListener('click', () => { speechSynthesis.pause(); updateButtons(); status.textContent = 'Reading paused.'; });
- resume.addEventListener('click', () => { speechSynthesis.resume(); updateButtons(); status.textContent = 'Reading resumed.'; });
- stop.addEventListener('click', () => { speechSynthesis.cancel(); updateButtons(); status.textContent = 'Reading stopped.'; });
- window.speechSynthesis.addEventListener?.('voiceschanged', updateButtons);
+ if (pause) pause.addEventListener('click', () => { synth.pause(); updateButtons(); status.textContent = 'Reading paused.'; });
+ if (resume) resume.addEventListener('click', () => { synth.resume(); updateButtons(); status.textContent = 'Reading resumed.'; });
+ if (stop) stop.addEventListener('click', () => { active = false; synth.cancel(); updateButtons(); status.textContent = 'Reading stopped.'; });
+ synth.addEventListener?.('voiceschanged', updateButtons);
+ updateButtons();
 }
 setupSpeechControls('listenPreview', () => byId('preview').textContent, () => byId('language').value);
 setupSpeechControls('listenReceived', () => byId('receivedGreeting').textContent, () => {
@@ -564,27 +638,11 @@ byId('copyButton').addEventListener('click',async()=>{
 byId('whatsappButton').addEventListener('click',()=>{
  const url=makeShareLink();if(url){const opened=window.open('https://wa.me/?text='+encodeURIComponent('A New Year 2027 surprise for you: '+url),'_blank','noopener,noreferrer');if(!opened)byId('shareStatus').textContent='Your link is ready. Pop-up was blocked; use Copy Link instead.';}
 });
-byId('startButton').addEventListener('click',()=>{if(window.launchNewYearFireworks)window.launchNewYearFireworks();byId('builder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+byId('startButton').addEventListener('click',()=>byId('builder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 
-
-
-// Lightweight, decorative fireworks bursts. No sound; disabled for reduced-motion users.
-(function setupFireworks(){
- const canvas=byId('fireworksCanvas');
- if(!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- const ctx=canvas.getContext('2d'); if(!ctx) return;
- let w=0,h=0,particles=[],running=false,raf=0;
- const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
- resize();addEventListener('resize',resize,{passive:true});
- function burst(x,y){if(!running){running=true;raf=requestAnimationFrame(frame);}const hue=Math.floor(Math.random()*360),count=42+Math.floor(Math.random()*22);for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=1.4+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*30,max:85,size:1.4+Math.random()*2.2,hue});}}
- function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 100% 70%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;if(particles.length){raf=requestAnimationFrame(frame);}else{running=false;ctx.clearRect(0,0,w,h);}}
- function launchShow(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const points=[[.18,.28],[.78,.22],[.5,.38],[.3,.48],[.7,.5],[.52,.2]];points.forEach((pt,i)=>setTimeout(()=>burst(w*pt[0],h*pt[1]),i*430));if(!running){running=true;raf=requestAnimationFrame(frame);}}
- window.launchNewYearFireworks=launchShow;
-})();
 
 function openReceiver(data){
  document.body.dataset.theme=data.theme||'gold';
- if(window.launchNewYearFireworks)window.launchNewYearFireworks();
  document.querySelectorAll('main > section.card').forEach(section=>{if(section.id!=='receiver')section.classList.add('hidden');});
  byId('receiver').classList.remove('hidden');
  byId('receivedGreeting').textContent=renderGreeting(data);
